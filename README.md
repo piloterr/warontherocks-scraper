@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [War on the Rocks Article API](#war-on-the-rocks-article-api) | `/v2/warontherocks/article` | 1 | Read one War on the Rocks story |
-| [War on the Rocks Search API](#war-on-the-rocks-search-api) | `/v2/warontherocks/search` | 1 | List War on the Rocks stories from the front page or a keyword. |
+| [War on the Rocks Article API](#war-on-the-rocks-article-api) | `/v2/warontherocks/article` | 100 | Read one War on the Rocks story |
+| [War on the Rocks Search API](#war-on-the-rocks-search-api) | `/v2/warontherocks/search` | 100 | List War on the Rocks stories from the front page or a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one War on the Rocks story: headline, byline, timestamps, and paragraphs.
 
-`GET | POST https://api.piloterr.com/v2/warontherocks/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/warontherocks/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -151,7 +151,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List War on the Rocks stories from the front page or a keyword.
 
-`GET | POST https://api.piloterr.com/v2/warontherocks/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/warontherocks/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -302,7 +302,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/warontherocks/article` **1**, `/v2/warontherocks/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/warontherocks/article` **100**, `/v2/warontherocks/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the War on the Rocks API return?
 
