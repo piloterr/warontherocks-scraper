@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/");
+        String query = "query=" + enc("https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/warontherocks/article?" + query))

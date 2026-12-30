@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/",
+  "query": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/warontherocks/article?${params}`, {

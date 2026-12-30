@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/");
+    "query=" + Uri.EscapeDataString("https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/warontherocks/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

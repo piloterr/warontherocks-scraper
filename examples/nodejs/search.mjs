@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://warontherocks.com",
+  "query": "drones",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/warontherocks/search?${params}`, {

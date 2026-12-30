@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/',
+    'query' => 'https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/warontherocks/article?' . $params);

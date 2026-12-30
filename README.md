@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="War on the Rocks Scraper API by Piloterr – scrape War on the Rocks data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=warontherocks-scraper"><img src="images/banner.png" alt="War on the Rocks Scraper API by Piloterr – scrape War on the Rocks data as JSON" width="100%"></a>
 </p>
 
 # War on the Rocks Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=warontherocks-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr War on the Rocks Scraper API** lets you extract public data from War on the Rocks as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **War on the Rocks Article API** — Read one War on the Rocks story: headline, byline, timestamps, and paragraphs.
-- **War on the Rocks Search API** — List War on the Rocks stories from the front page or a keyword.
+- **War on the Rocks Article API** — Get a War on the Rocks article from its URL as JSON: title, summary, authors, publication date, section, image and text.
+- **War on the Rocks Search API** — Search War on the Rocks by keyword or list its front page, and get each story's title, link and picture when found, as JSON.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [War on the Rocks Article API](#war-on-the-rocks-article-api) | `/v2/warontherocks/article` | 100 | Read one War on the Rocks story |
-| [War on the Rocks Search API](#war-on-the-rocks-search-api) | `/v2/warontherocks/search` | 100 | List War on the Rocks stories from the front page or a keyword. |
+| [War on the Rocks Article API](#war-on-the-rocks-article-api) | `/v2/warontherocks/article` | 100 | Get a War on the Rocks article from its URL as JSON |
+| [War on the Rocks Search API](#war-on-the-rocks-search-api) | `/v2/warontherocks/search` | 100 | Search War on the Rocks by keyword or list its front page, and get each story's title, link and picture when found, as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=warontherocks-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## War on the Rocks Article API
 
-Read one War on the Rocks story: headline, byline, timestamps, and paragraphs.
+Get a War on the Rocks article from its URL as JSON: title, summary, authors, publication date, section, image and text.
 
 `GET | POST https://api.piloterr.com/v2/warontherocks/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one War on the Rocks story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | War on the Rocks article URL. |
+| `query` | string | ✅ | URL of a warontherocks.com article, or its path starting with /. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/warontherocks/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/",
+        "query": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/",
     },
     timeout=120,
 )
@@ -86,12 +86,15 @@ type WarOnTheRocksArticle = {
   title?: string;
   authors?: string[];
   section?: string;
+  image_url?: string;
   paragraphs?: string[];
+  description?: string;
   published_at?: string;
+  updated_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/",
+  "query": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/warontherocks/article?${params}`, {
@@ -112,7 +115,7 @@ POST https://api.piloterr.com/v2/warontherocks/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/"}
+{"query": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/"}
 ```
 </details>
 
@@ -122,17 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/",
-  "title": "The Missing Evidence Behind Hegseth’s War College Reforms",
+  "url": "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/",
+  "title": "Ukraine’s Medics Are Innovating on the Battlefield While U.S. Military Medicine Is Missing in Action",
   "authors": [
+    "example",
     "example"
   ],
   "section": "Commentary",
+  "image_url": "https://warontherocks.com/wp-content/uploads/2026/12/1000w_q95-1-1.jpeg?v=1797625085",
   "paragraphs": [
-    "Join War on the Rocks and gain access to content trusted by policymakers, military leaders, and strategic thinkers worldwide.",
-    "A lifetime of military experience is no guarantee of strategic wisdom, in part because winning battles does not necessarily translate int…"
+    "Over four years of total war, Ukraine has become the world’s most compelling and consequential test bed for battlefield medicine. Old-sch…",
+    "Yet U.S. military medical engagement in these conflicts has been peripheral just when medical readiness has become an urgent need. U.S. m…"
   ],
-  "published_at": "2026-12-04T08:30:27+00:00"
+  "description": "Over four years of total war, Ukraine has become the world’s most compelling and consequential test bed for battlefield medicine. Old-sch…",
+  "published_at": "2026-12-28T08:30:11+00:00"
 }
 ```
 
@@ -140,16 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `paragraphs` | string[] |  |
-| `published_at` | string |  |
+| `url` | string | Address of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names of the authors. |
+| `section` | string | Section of the site. |
+| `image_url` | string | Main image of the article. |
+| `paragraphs` | string[] | Text of the page, one paragraph per item. |
+| `description` | string | Summary given by the page. |
+| `published_at` | string | Publication date, ISO 8601. |
+| `updated_at` | string | Last update date, when the page gives one. |
 
 ## War on the Rocks Search API
 
-List War on the Rocks stories from the front page or a keyword.
+Search War on the Rocks by keyword or list its front page, and get each story's title, link and picture when found, as JSON.
 
 `GET | POST https://api.piloterr.com/v2/warontherocks/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -157,8 +166,8 @@ List War on the Rocks stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a War on the Rocks URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword, a warontherocks.com page URL, or empty for the front page. |
+| `page` | number | — | Page number, starting at 1. A keyword search only has page 1. |
 
 ### Python example
 
@@ -171,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/warontherocks/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://warontherocks.com",
+        "query": "drones",
     },
     timeout=120,
 )
@@ -188,18 +197,19 @@ type WarOnTheRocksSearch = {
   results?: {
     url?: string;
     title?: string;
+    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
     page?: number;
     per_page?: number;
-    total_pages?: number;
-    total_results?: number;
+    total_pages?: unknown;
+    total_results?: unknown;
   };
 };
 
 const params = new URLSearchParams({
-  "query": "https://warontherocks.com",
+  "query": "drones",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/warontherocks/search?${params}`, {
@@ -220,7 +230,7 @@ POST https://api.piloterr.com/v2/warontherocks/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://warontherocks.com"}
+{"query": "drones"}
 ```
 </details>
 
@@ -232,16 +242,22 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/",
-      "title": "The Missing Evidence Behind Hegseth’s War College Reforms"
+      "url": "https://warontherocks.com/episode/unspent-rounds/49200/the-complex-factors-that-shape-public-views-of-drones-in-warfare/",
+      "title": "The Complex Factors that Shape Public Views of Drones in Warfare",
+      "image_url": "https://warontherocks.com/wp-content/uploads/2026/12/f38e6075-0994-4b91-95f7-0e40a5b555e3-1400x1400-1-238x238.jpg?v=1797889990"
+    },
+    {
+      "url": "https://warontherocks.com/drones-are-only-one-tool-in-the-cartels-expanding-lethal-arsenal/",
+      "title": "Drones Are Only One Tool in the Cartel’s Expanding Lethal Arsenal",
+      "image_url": "https://warontherocks.com/wp-content/uploads/2026/12/A_Drone-356x224.png?v=1796758073"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 17,
-    "total_pages": 1,
-    "total_results": 17
+    "per_page": 40,
+    "total_pages": null,
+    "total_results": null
   }
 }
 ```
@@ -250,15 +266,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found, each with title, url and image_url when read. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `results[].image_url` | string |  |
+| `pagination` | object | page, per_page (stories returned), total_results and total_pages (null for a keyword) and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | integer |  |
-| `pagination.total_results` | integer |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Code examples in other languages
 
@@ -287,7 +304,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — War on the Rocks plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — War on the Rocks plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=warontherocks-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -303,11 +320,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/warontherocks/article` **100**, `/v2/warontherocks/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/warontherocks/article` **100**, `/v2/warontherocks/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=warontherocks-scraper) for plans.
 
 ### What data does the War on the Rocks API return?
 
-Each endpoint returns structured JSON: **War on the Rocks Article** — `url`, `title`, `authors`, `section`, `paragraphs`, `published_at`; **War on the Rocks Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **War on the Rocks Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **War on the Rocks Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
 
 ### How do I paginate War on the Rocks results?
 
@@ -346,20 +363,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=warontherocks-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=warontherocks-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=warontherocks-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=warontherocks-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>War on the Rocks is a trademark of its respective owner. This repository is not affiliated with or endorsed by War on the Rocks. Examples are released under the MIT license.</sub>

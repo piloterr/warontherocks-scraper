@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://warontherocks.com/the-missing-evidence-behind-hegseths-war-college-reforms/")
+	params.Set("query", "https://warontherocks.com/ukraines-medics-are-innovating-on-the-battlefield-while-u-s-military-medicine-is-missing-in-action/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/warontherocks/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
